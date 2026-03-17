@@ -1,0 +1,21 @@
+ticker,name,group,sector
+V,Visa,friction-first,Payments
+MA,Mastercard,friction-first,Payments
+PYPL,PayPal,friction-first,Payments
+XYZ,Block,friction-first,Payments
+COIN,Coinbase,friction-first,Payments
+PLTR,Palantir,friction-first,Data/Infra
+NOW,ServiceNow,friction-first,Data/Infra
+SNOW,Snowflake,friction-first,Data/Infra
+DDOG,Datadog,friction-first,Data/Infra
+NVDA,Nvidia,friction-first,Data/Infra
+AMZN,Amazon,friction-first,Data/Infra
+IBM,IBM,legacy,Legacy Tech
+ORCL,Oracle,legacy,Legacy Tech
+INTC,Intel,legacy,Legacy Tech
+HPQ,HP,legacy,Legacy Tech
+BB,BlackBerry,watchlist,Watchlist
+NOK,Nokia,watchlist,Watchlist
+ERIC,Ericsson,watchlist,Watchlist
+MSFT,Microsoft,watchlist,Watchlist
+GOOGL,Google,watchlist,Watchlist
