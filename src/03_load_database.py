@@ -47,7 +47,7 @@ def load_companies():
     
 def load_financials():
     print("Loading financials table...")
-    files = glob.glob(f"{CLEAN_PATH}/*.parquet")
+    files = glob.glob(f"{CLEAN_PATH}/*_clean.parquet")
     
     dfs = []
     for filepath in files:
@@ -59,9 +59,25 @@ def load_financials():
     print(f"  Loaded {len(combined)} rows across {len(files)} companies.")
     
     
+
+def load_annual():
+    print("Loading financials_annual table...")
+    files = glob.glob(f"{CLEAN_PATH}/*_annual.parquet")
+
+    dfs = []
+    for filepath in files:
+        df = pd.read_parquet(filepath, engine="fastparquet")
+        dfs.append(df)
+
+    combined = pd.concat(dfs, ignore_index=True)
+    combined.to_sql("financials_annual", engine, if_exists="replace", index=False)
+    print(f"  Loaded {len(combined)} rows across {len(files)} companies.")
+
+    
 if __name__ == "__main__":
     load_companies()
     load_financials()
+    load_annual()
     print("Database ready at:", DB_PATH)
     
     

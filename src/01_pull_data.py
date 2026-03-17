@@ -52,7 +52,39 @@ def pull_financials(ticker, name):
     income.to_csv(output_path, index=False)
     print(f"  Saved to {output_path}")
     
+
+
+def pull_annual(ticker, name):
+    print(f"Pulling annual {name} ({ticker})...")
+
+    stock = yf.Ticker(ticker)
+
+    income = stock.income_stmt
+
+    if income.empty:
+        print(f"  WARNING: No annual data for {ticker}, skipping.")
+        return
+
+    income = income.T
+    income.index.name = "date"
+    income.reset_index(inplace=True)
+    income["ticker"] = ticker
+    income["company"] = name
+
+    output_path = f"{RAW_PATH}/{ticker}_annual.csv"
+    income.to_csv(output_path, index=False)
+    print(f"  Saved to {output_path}")
+
+
 if __name__ == "__main__":
     for ticker, name in TICKERS.items():
         pull_financials(ticker, name)
+    
+    print("Quarterly pull complete. Starting annual pull...")
+    
+    for ticker, name in TICKERS.items():
+        pull_annual(ticker, name)
+    
     print("All done.")
+
+

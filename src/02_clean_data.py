@@ -42,13 +42,45 @@ def clean_ticker(filepath):
     print(f"  Saved to {output_path}")
     
 
+
+def clean_annual(filepath):
+    ticker = os.path.basename(filepath).replace("_annual.csv", "")
+    print(f"Cleaning annual {ticker}...")
+
+    df = pd.read_csv(filepath)
+
+    available = {k: v for k, v in COLUMNS_WANTED.items() if k in df.columns}
+    df = df[["date", "ticker", "company"] + list(available.keys())]
+    df = df.rename(columns=available)
+
+    df["date"] = pd.to_datetime(df["date"])
+    df = df.sort_values("date").reset_index(drop=True)
+
+    for col in ["revenue", "gross_profit", "operating_income", "net_income", "eps"]:
+        if col in df.columns:
+            df[col] = pd.to_numeric(df[col], errors="coerce")
+
+    if "gross_profit" in df.columns and "revenue" in df.columns:
+        df["gross_margin_pct"] = (df["gross_profit"] / df["revenue"] * 100).round(2)
+
+    output_path = f"{CLEAN_PATH}/{ticker}_annual.parquet"
+    df.to_parquet(output_path, engine="fastparquet", index=False)
+    print(f"  Saved to {output_path}")
+
+
 if __name__ == "__main__":
     files = glob.glob(f"{RAW_PATH}/*.csv")
-    print(f"Found {len(files)} files to clean.")
-    
-    for filepath in files:
+    quarterly = [f for f in files if "quarterly" in f]
+    annual = [f for f in files if "annual" in f]
+
+    print(f"Found {len(quarterly)} quarterly files.")
+    for filepath in quarterly:
         clean_ticker(filepath)
-    
+
+    print(f"Found {len(annual)} annual files.")
+    for filepath in annual:
+        clean_annual(filepath)
+
     print("All done.")
 
 
